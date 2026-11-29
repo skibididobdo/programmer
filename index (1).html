@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weboldalakat készítek</title>
+<meta name="description" content="Weboldalak készítése vállalkozásoknak és magánszemélyeknek.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <nav class="wrap" aria-label="Menü">
+    <a href="#munkak">Mit vállalok</a>
+    <a href="#menete">Hogyan megy</a>
+    <a href="#kapcsolat">Kapcsolat</a>
+  </nav>
+  <div class="wrap intro">
+    <div>
+    <h1>Szia! Weboldalakat készítek.</h1>
+    <p>14 éves vagyok, és vállalkozásoknak meg magánszemélyeknek csinálok olyan oldalakat, amik telefonon is rendesen működnek.</p>
+    <a class="button" href="#kapcsolat">Írj nekem</a>
+    </div>
+    <div class="demo" id="demo">
+      <label for="nev">Próbáld ki: mi a vállalkozásod neve?</label>
+      <input id="nev" type="text" maxlength="30" placeholder="Például: Kovács Pékség" autocomplete="off">
+      <div class="site" aria-live="polite">
+        <div class="site-head"><div class="site-name" id="kiiras">A te vállalkozásod</div></div>
+        <div class="site-body">Üdvözlünk az oldalunkon!<span></span><span></span><div class="site-btn">Kapcsolat</div></div>
+      </div>
+      <div class="colors" role="group" aria-label="A minta színe">Szín:
+        <button type="button" style="--c:#1f6b4f" aria-label="Zöld" aria-pressed="true"></button>
+        <button type="button" style="--c:#b3362c" aria-label="Piros" aria-pressed="false"></button>
+        <button type="button" style="--c:#6b3f8f" aria-label="Lila" aria-pressed="false"></button>
+        <button type="button" style="--c:#24262d" aria-label="Fekete" aria-pressed="false"></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="munkak">
+    <div class="wrap split">
+      <h2>Mit vállalok</h2>
+      <dl>
+        <div><dt>Bemutatkozó oldal</dt><dd>Ki vagy, mit csinálsz, hol lehet elérni. Egy kisebb vállalkozásnak sokszor ennyi bőven elég.</dd></div>
+        <div><dt>Portfólió</dt><dd>A képeid vagy munkáid úgy elrendezve, hogy könnyű legyen végignézni őket.</dd></div>
+        <div><dt>Egyoldalas kampányoldal</dt><dd>Egy termékhez vagy eseményhez, minden fontos tudnivaló egy helyen.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="menete">
+    <div class="wrap split">
+      <h2>Hogyan megy</h2>
+      <ol>
+        <li>Elmondod, mit szeretnél és mikorra.</li>
+        <li>Mutatok egy tervet, te pedig szólsz, ha változtatnál rajta.</li>
+        <li>Megépítem az oldalt, és kipróbálom telefonon meg számítógépen is.</li>
+        <li>Átnézzük együtt, kijavítom, amit kell, aztán élesítjük.</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer id="kapcsolat" class="contact">
+  <div class="wrap">
+    <h2>Kell egy weboldal?</h2>
+    <p>Írd meg pár mondatban, mire gondoltál.</p>
+    <a class="mail" href="mailto:gykiril3@gmail.com">gykiril3@gmail.com</a>
+    <!-- TELEFON: ha nem szeretnéd nyilvánosan megadni, töröld a következő sort -->
+    <p>Telefon: <a href="tel:+36209266161">+36 20 926 6161</a></p>
+  </div>
+</footer>
+
+<script>
+const demo = document.getElementById('demo');
+const nev = document.getElementById('nev');
+const kiiras = document.getElementById('kiiras');
+nev.addEventListener('input', () => {
+  kiiras.textContent = nev.value.trim() || 'A te vállalkozásod';
+});
+const gombok = demo.querySelectorAll('button');
+gombok.forEach(gomb => gomb.addEventListener('click', () => {
+  demo.style.setProperty('--tone', gomb.style.getPropertyValue('--c'));
+  gombok.forEach(g => g.setAttribute('aria-pressed', g === gomb));
+}));
+</script>
+
+</body>
+</html>
